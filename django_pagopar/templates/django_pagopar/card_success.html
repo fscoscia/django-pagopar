@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Tarjeta Agregada - PagoPar</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 600px;
+                margin: 50px auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .card {
+                background: white;
+                padding: 30px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                text-align: center;
+            }
+            .success-icon {
+                font-size: 64px;
+                color: #28a745;
+                margin-bottom: 20px;
+            }
+            h1 {
+                color: #28a745;
+                margin-bottom: 10px;
+            }
+            .card-info {
+                background: #f8f9fa;
+                padding: 20px;
+                border-radius: 4px;
+                margin: 20px 0;
+                text-align: left;
+            }
+            .card-info p {
+                margin: 10px 0;
+            }
+            .btn {
+                display: inline-block;
+                padding: 12px 30px;
+                margin: 10px 5px;
+                border-radius: 4px;
+                text-decoration: none;
+                font-size: 16px;
+            }
+            .btn-primary {
+                background: #007bff;
+                color: white;
+            }
+            .btn-primary:hover {
+                background: #0056b3;
+            }
+            .btn-secondary {
+                background: #6c757d;
+                color: white;
+            }
+            .btn-secondary:hover {
+                background: #545b62;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <div class="success-icon">✓</div>
+            <h1>¡Tarjeta Agregada Exitosamente!</h1>
+            <p>Tu tarjeta ha sido guardada de forma segura.</p>
+
+            <div class="card-info">
+                <p><strong>Cliente:</strong> {{ customer.full_name }}</p>
+                <p>
+                    <strong>Tarjeta:</strong> {{ card.card_brand }} **** {{
+                    card.last_four_digits }}
+                </p>
+                <p>
+                    <strong>Vencimiento:</strong> {{ card.expiration_month }}/{{
+                    card.expiration_year }}
+                </p>
+            </div>
+
+            <div>
+                <a
+                    href="/api/pagopar/customers/{{ customer.identifier }}/cards/"
+                    class="btn btn-primary"
+                    >Ver Mis Tarjetas</a
+                >
+                <a
+                    href="/admin/django_pagopar/pagoparcustomer/"
+                    class="btn btn-secondary"
+                    >Volver al Admin</a
+                >
+            </div>
+        </div>
+    </body>
+</html>

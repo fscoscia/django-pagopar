@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mis Tarjetas - PagoPar</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 800px;
+                margin: 50px auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                background: white;
+                padding: 30px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            h1 {
+                color: #333;
+                margin-bottom: 10px;
+            }
+            .customer-info {
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 4px;
+                margin-bottom: 20px;
+            }
+            .cards-list {
+                margin: 20px 0;
+            }
+            .card-item {
+                background: #fff;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 15px;
+                margin-bottom: 10px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .card-info {
+                flex: 1;
+            }
+            .card-brand {
+                font-weight: bold;
+                color: #007bff;
+                font-size: 18px;
+            }
+            .card-number {
+                color: #666;
+                margin: 5px 0;
+            }
+            .card-expiry {
+                color: #999;
+                font-size: 14px;
+            }
+            .btn {
+                display: inline-block;
+                padding: 10px 20px;
+                margin: 5px;
+                border-radius: 4px;
+                text-decoration: none;
+                font-size: 14px;
+                border: none;
+                cursor: pointer;
+            }
+            .btn-primary {
+                background: #007bff;
+                color: white;
+            }
+            .btn-primary:hover {
+                background: #0056b3;
+            }
+            .btn-danger {
+                background: #dc3545;
+                color: white;
+            }
+            .btn-danger:hover {
+                background: #c82333;
+            }
+            .btn-secondary {
+                background: #6c757d;
+                color: white;
+            }
+            .btn-secondary:hover {
+                background: #545b62;
+            }
+            .empty-state {
+                text-align: center;
+                padding: 40px;
+                color: #999;
+            }
+            .empty-state-icon {
+                font-size: 64px;
+                margin-bottom: 20px;
+            }
+            .actions {
+                margin-top: 20px;
+                padding-top: 20px;
+                border-top: 1px solid #ddd;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Mis Tarjetas</h1>
+
+            <div class="customer-info">
+                <strong>Cliente:</strong> {{ customer.full_name }}<br />
+                <strong>Email:</strong> {{ customer.email }}<br />
+                <strong>ID:</strong> {{ customer.identifier }}
+            </div>
+
+            {% if cards %}
+            <div class="cards-list">
+                <h2>Tarjetas Guardadas ({{ cards.count }})</h2>
+                {% for card in cards %}
+                <div class="card-item">
+                    <div class="card-info">
+                        <div class="card-brand">{{ card.card_brand }}</div>
+                        <div class="card-number">
+                            **** **** **** {{ card.last_four_digits }}
+                        </div>
+                        <div class="card-expiry">
+                            Vence: {{ card.expiration_month }}/{{
+                            card.expiration_year }}
+                        </div>
+                    </div>
+                    <div>
+                        <button
+                            class="btn btn-danger"
+                            onclick="if(confirm('¿Eliminar esta tarjeta?')) alert('Función de eliminar no implementada en este demo')"
+                        >
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">💳</div>
+                <h2>No tienes tarjetas guardadas</h2>
+                <p>Agrega una tarjeta para realizar pagos más rápido</p>
+            </div>
+            {% endif %}
+
+            <div class="actions">
+                <a
+                    href="/api/pagopar/customers/{{ customer.identifier }}/add-card/"
+                    class="btn btn-primary"
+                >
+                    + Agregar Nueva Tarjeta
+                </a>
+                <a
+                    href="/admin/django_pagopar/pagoparcustomer/"
+                    class="btn btn-secondary"
+                >
+                    Volver al Admin
+                </a>
+            </div>
+        </div>
+    </body>
+</html>

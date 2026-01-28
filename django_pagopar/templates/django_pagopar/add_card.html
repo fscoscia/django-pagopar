@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Agregar Tarjeta - PagoPar</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 600px;
+                margin: 50px auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .card {
+                background: white;
+                padding: 30px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            h1 {
+                color: #333;
+                margin-bottom: 10px;
+            }
+            .customer-info {
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 4px;
+                margin-bottom: 20px;
+            }
+            .form-group {
+                margin-bottom: 20px;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+                color: #555;
+            }
+            select {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                font-size: 14px;
+            }
+            button {
+                background: #007bff;
+                color: white;
+                padding: 12px 30px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 16px;
+                width: 100%;
+            }
+            button:hover {
+                background: #0056b3;
+            }
+            .info-box {
+                background: #e7f3ff;
+                border-left: 4px solid #2196f3;
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            .back-link {
+                display: inline-block;
+                margin-top: 15px;
+                color: #007bff;
+                text-decoration: none;
+            }
+            .back-link:hover {
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <h1>Agregar Tarjeta</h1>
+
+            <div class="customer-info">
+                <strong>Cliente:</strong> {{ customer.full_name }}<br />
+                <strong>Email:</strong> {{ customer.email }}<br />
+                <strong>ID:</strong> {{ customer.identifier }}
+            </div>
+
+            <div class="info-box">
+                <strong>ℹ️ Información:</strong><br />
+                Serás redirigido a la página segura de PagoPar para ingresar los
+                datos de tu tarjeta. PagoPar no comparte los datos de tu tarjeta
+                con nosotros.
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="proveedor">Proveedor de Pago:</label>
+                    <select name="proveedor" id="proveedor" required>
+                        <option value="Bancard">Bancard</option>
+                        <option value="uPay">uPay</option>
+                    </select>
+                </div>
+
+                <button type="submit">Continuar a PagoPar</button>
+            </form>
+
+            <a href="/admin/django_pagopar/pagoparcustomer/" class="back-link"
+                >← Volver</a
+            >
+        </div>
+    </body>
+</html>

@@ -1,0 +1,9 @@
+include README.md
+include LICENSE
+include requirements.txt
+recursive-include django_pagopar *.py
+recursive-include django_pagopar/migrations *.py
+recursive-include django_pagopar/templates *
+recursive-include django_pagopar/static *
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
